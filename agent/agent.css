@@ -37,8 +37,11 @@
 @media(max-width:480px){.ja-panel{left:14px;right:14px;width:auto;margin-left:0;bottom:84px;}}
 
 .ja-head{display:flex;align-items:center;gap:9px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);}
-.ja-ava{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;flex-shrink:0;
-  background:linear-gradient(135deg,var(--ja-accent),var(--ja-accent2));color:#04110d;box-shadow:0 0 16px rgba(255,176,46,.4);}
+.ja-ava{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  box-shadow:0 0 16px rgba(255,176,46,.45);animation:jawave 2.4s ease-in-out infinite;transform-origin:70% 90%;}
+.ja-ava img{width:100%;height:100%;object-fit:cover;display:block;}
+@keyframes jawave{0%,100%{transform:rotate(0);}8%{transform:rotate(-7deg);}16%{transform:rotate(6deg);}24%{transform:rotate(0);}}
+.ja-trigger-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;}
 .ja-htext{display:flex;flex-direction:column;line-height:1.2;}
 .ja-title{font-weight:600;color:#fff;font-size:14px;}
 .ja-status{font-size:11px;color:var(--ja-green);display:flex;align-items:center;gap:5px;}

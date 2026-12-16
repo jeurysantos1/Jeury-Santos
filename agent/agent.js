@@ -10,13 +10,14 @@
   'use strict';
 
   var DEFAULTS = {
-    name: 'jeury.agent',
-    tooltip: "Hi! I'm Jeury — well, his AI agent ✦",
-    greeting: "Hey 👋 I'm Jeury's AI agent — a stand-in he prototyped. He's currently leading design-system work at New York Life. Ask me about his current role, his work at Meta and Google — or why he'd be a strong hire for your team.",
+    name: 'Spark',
+    mascot: 'agent/spark.svg',
+    tooltip: "Yo, I'm Spark — Jeury's agent ✦",
+    greeting: "Yo — I'm Spark ✦ Jeury built me, trained me on his work, and left me in charge while he's designing systems at New York Life. I can tell you what he's shipped at Meta and Google, why teams hire him, or get you straight to his inbox. What are we doing — exploring, or hiring?",
     chips: [
+      { q: 'Why hire Jeury?' },
       { q: 'What is his current role?' },
-      { q: 'Design systems & AI?' },
-      { q: 'What does Jeury ship?' },
+      { q: 'Show me the work' },
       { q: 'Skills & tools' },
       { label: '✉ Email Jeury', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=jeurysantos1@gmail.com' }
     ],
@@ -103,7 +104,10 @@
       if (cfg.renderDock) this._buildDock(cfg);
       else if (cfg.triggerSelector) {
         this._trigger = document.querySelector(cfg.triggerSelector);
-        if (this._trigger) this._trigger.addEventListener('click', this.toggle.bind(this));
+        if (this._trigger) {
+          this._trigger.innerHTML = '<img class="ja-trigger-img" src="' + cfg.mascot + '" alt=""/>';
+          this._trigger.addEventListener('click', this.toggle.bind(this));
+        }
       }
       document.addEventListener('click', this._onOutside.bind(this));
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') JeuryAgent.close(); });
@@ -130,7 +134,7 @@
       p.setAttribute('aria-label', cfg.name);
       p.innerHTML =
         '<div class="ja-head">' +
-          '<span class="ja-ava">✦</span>' +
+          '<span class="ja-ava"><img src="' + cfg.mascot + '" alt="Spark, Jeury\'s agent mascot"/></span>' +
           '<span class="ja-htext"><span class="ja-title">' + cfg.name + '</span><span class="ja-status">online · AI</span></span>' +
           '<button class="ja-close" aria-label="Close">×</button>' +
         '</div>' +
