@@ -202,8 +202,11 @@
       this._thread = p.querySelector('.ja-thread');
       var panel = p;
       this._thread.addEventListener('scroll', function () {
-        panel.classList.toggle('ja-compact', this.scrollTop > 24);
+        if (this.scrollTop > 8) panel.classList.add('ja-compact');
+        else if (!panel.classList.contains('ja-started')) panel.classList.remove('ja-compact');
       });
+      this._thread.addEventListener('wheel', function () { panel.classList.add('ja-compact'); }, { passive: true });
+      this._thread.addEventListener('touchmove', function () { panel.classList.add('ja-compact'); }, { passive: true });
       this._input = p.querySelector('.ja-input');
 
       p.querySelector('.ja-close').addEventListener('click', this.close.bind(this));
@@ -238,6 +241,7 @@
     },
 
     _send: function (text) {
+      this._panel.classList.add('ja-compact', 'ja-started');
       this._addBubble('user', text.replace(/</g, '&lt;'));
       var self = this;
       setTimeout(function () { self._typeBot(reply(text)); }, 240);
