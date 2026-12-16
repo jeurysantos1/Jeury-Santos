@@ -64,8 +64,8 @@
   var DEFAULTS = {
     name: 'Spark',
     mascot: 'agent/spark.svg',
-    tooltip: "Yo, I'm Spark — Jeury's agent ✦",
-    greeting: "Yo — I'm Spark ✦ Jeury built me, trained me on his work, and left me in charge while he's designing systems at New York Life. I can tell you what he's shipped at Meta and Google, why teams hire him, or get you straight to his inbox. What are we doing — exploring, or hiring?",
+    tooltip: "Hola, I'm Spark — Jeury's agent ✦",
+    greeting: "Hola, ¿cómo estás? I'm Spark ✦ Jeury built me and trained me on his work — his design systems, his journey, and the person behind it. Ask me anything, or tap a topic below. Gracias for stopping by.",
     chips: [
       { q: 'Why hire Jeury?' },
       { q: 'What is his current role?' },
@@ -83,11 +83,28 @@
   /* ---- knowledge base: first matching keyword wins (order = priority) ---- */
   var KB = [
     { k:['open to work','available','availability','looking for','new role','new opportunity','freelanc'], a:"He's open to conversations about senior product design roles — especially design systems and AI-assisted workflows. Easiest way to reach him: jeurysantos1@gmail.com." },
-    { k:['why hire','why should','strongest','differentiat','stand out','unique','best fit','good fit'], a:"The rare combination: he leads design-system work across six Field Experience teams at New York Life — including agent-ready Markdown guidelines — after Meta and Google, and he prototypes in motion and code (After Effects/Lottie, ProtoPie, Claude Code), not just static Figma. Systems thinking, AI workflows, and shipped craft in one person." },
+    { k:['what kind of designer','kind of designer','unique','describe himself','describe jeury','in one sentence'], a:"Jeury's own words: a unique designer — deep in the details, but always dreaming about the vision. He designs for today in a way that connects the dots to tomorrow's roadmap." },
+    { k:['problem','love solving','complex','complicated','system level','systems thinking'], a:"The complicated, system-level stuff — design systems, driving adoption across an org, agentic workflows, project strategy, art direction, prototypes that ship in code. If it's tangled and cross-team, that's his playground." },
+    { k:['proudest','most proud','proud of','agent design system'], a:"His proudest ship: the Agent Design System at New York Life. The team translated their Figma design system into something agentic models can consume — before any coded components existed. Jeury spread the early discovery, implemented it, and took the project to a v2 MVP, training the agent on design judgment so it can produce on-system designs across use cases. Want the full story? jeurysantos1@gmail.com." },
+    { k:['superpower','doesn\'t show','hidden talent','explore','new technology','new tech'], a:"His superpower: an obsession with exploring new technology. It's put a rare stack under his belt — motion, UI, research, agent coding, art direction — so he prototypes in whatever medium the problem needs." },
+    { k:['engineers','pms','product managers','work with','in the room','collaborat','empathy','feasibility'], a:"He leads with empathy and tries to see through the other lens: asks engineers about feasibility early, supports PMs on future thinking and roadmapping. His rule — solve today's problem in a way that builds the road to tomorrow, so every decision compounds." },
+    { k:['believe about design','disagree','design judgment','point of view','philosophy'], a:"Jeury believes design judgment and a point of view are the job. When he disagrees with another designer's solution, he first understands their rationale, the journey, and the user — then shares his view and invites an open working session to get to an aligned solution. No ego, just better design." },
+    { k:['3 years','three years','future','ambition','where does he want','lead a team','goals'], a:"Big ambition: in three years he wants to lead a team of designers across disciplines, exploring how agentic workflows transform design itself. He's already on that road at New York Life." },
+    { k:['best work','kind of team','culture','environment','scared to explore','play'], a:"Teams that aren't scared to explore — that play with new technology and let him test different solutions, but are also okay saying no and explaining why. Curiosity with honesty. Sound like your team? jeurysantos1@gmail.com." },
+    { k:['where is he from','where are you from','dominican','humble','background','grew up','origin'], a:"Jeury is from the Dominican Republic. His humble beginnings shaped the designer he is today — everything starts with a dream, a roadmap to accomplish it, and a launch date. 🇩🇴" },
+    { k:['flight attendant','before design','career change','journey','path','airline'], a:"True story: Jeury was a flight attendant before design. It taught him to observe different cultures and points of view — and turned him into a problem solver. His journey to design was never a straight path, and that's exactly why he sees solutions other designers miss." },
+    { k:['not designing','free time','outside work','hobbies','entrepreneur','creating'], a:"Creating. He's an entrepreneur at heart — when he's not designing, he's learning new tools that let him build something from zero." },
+    { k:['learning','building right now','currently exploring','motion','art direction','agentic workflow'], a:"Right now he's deep in agentic workflows — what it means to create autonomous agents and skills — plus motion and art direction. Always exploring, always shipping." },
+    { k:['music','food','bad bunny','peruvian','favorite'], a:"Music: Bad Bunny, everything. Food: Peruvian and Latin food, no contest. 🐰" },
+    { k:['weekend','perfect day','beach','family'], a:"A beach close to the Dominican Republic, family and friends around, good drink in hand. That's the recharge that fuels the roadmap." },
+    { k:['surpris','surprised','party','personality','dedication'], a:"People meet the party persona first — then they're surprised by his dedication to getting things done. Both are real." },
+    { k:['values','live by','yolo','only live once','motto'], a:"Live life — you only live once. And leave people inspired. That's the whole philosophy." },
+    { k:['feel after','inspired','inspire'], a:"Inspired. If you talk to Jeury and don't leave wanting to build something, he didn't do his job. Try it: jeurysantos1@gmail.com." },
+    { k:['hola','como estas','cómo estás','buenas','gracias'], a:"¡Hola! Muy bien, gracias. I'm Spark, Jeury's agent — happy to tell you about his work, his journey from flight attendant to design systems, or how to reach him. ¿Qué quieres saber?" },
+    { k:['why hire','why jeury','why him','fit','good candidate','stand out','different','strength'], a:"Because Jeury designs at two altitudes at once: deep in the details, and dreaming about where the roadmap goes. He leads a design system across six teams at New York Life, built an agent-ready version of it before coded components existed, and ships prototypes in code. Meta, Google, and Royal Caribbean trusted him with scale. If your team isn't scared to explore, he's your designer: jeurysantos1@gmail.com." },
     { k:['when can he start','start date','notice period','how soon can'], a:"He'd need about two weeks' notice. Email jeurysantos1@gmail.com to talk timing." },
     { k:['leadership','lead a team','lead teams','team lead','manage','mentor','what does he lead'], a:"He leads design-system work across six Field Experience teams at New York Life — consistency, future direction, components in code, and agent-ready guidelines — partnering with designers and developers across the org. Before that he led advertiser reachability at Meta and end-to-end reporting design at Google." },
     { k:['new york life','ny life','nyl','current role','currently','now doing','at present','where does he work','working now'], a:"Currently: Senior Associate Product Designer at New York Life (since Oct 2026), leading design-system work across six Field Experience teams building internal tools. He partners with designers and developers to bring components to life in code, supports teams with WalkMe, and authors Markdown (.md) component guidelines that AI agents consume to generate on-system designs. If your team is building a design system — or making one AI-ready — he\u2019s exactly who to talk to: jeurysantos1@gmail.com." },
-    { k:['why hire','why jeury','why him','fit','good candidate','stand out','different','strength'], a:"Three reasons teams bring Jeury in: (1) design systems that scale — he leads one across six teams at New York Life today; (2) AI-native workflow — agent-ready guidelines, coded prototypes engineering builds from; (3) proof at scale — Meta Ads Manager, Google, Royal Caribbean. If you're building a team or a system, he's worth a conversation: jeurysantos1@gmail.com." },
     { k:['walkme','digital adoption','in-app guidance'], a:"At New York Life he supports teams across the organization with WalkMe in-app guidance, alongside the design-system work — helping internal tools get adopted, not just designed." },
     { k:['markdown','.md','agent-ready','ai design system','design agent'], a:"He's building an AI design system: Markdown (.md) component files and guidelines that agents and models consume, plus an agent powered by those files so designers can prompt for on-system designs, prototypes, and concepts faster." },
     { k:['meta','bizcomm','ads manager','advertiser','reachability','facebook'], a:"At Meta (BizComms, Feb–Oct 2026) he led the reachability experience for advertisers in Ads Manager — making sure billing, policy, and delivery alerts reach people who can act. His real-time critical alert tested positive on revenue and was approved to ramp, and he built coded prototypes with Claude Code that engineering used as the reference spec. Want the full story? Email him — jeurysantos1@gmail.com." },
@@ -111,7 +128,7 @@
     { k:['fun','fact','hobby','interesting'], a:"Fun fact: Jeury was a flight attendant before design — he ran usability tests on hospitality at 35,000 ft before ever opening Figma. ✈️" },
     { k:['education','study','school','degree','college','university'], a:"B.S. in Computer Science (Southern New Hampshire University, 2025) and B.S. in Business Administration (Universidad Autónoma de Santo Domingo), plus Google UX Design and Career Foundry UX Immersion certifications." },
     { k:['where','based','location','live','nj','jersey','remote','relocat'], a:"He's based in Union, NJ — working hybrid in the NYC/NJ area and open to remote roles." },
-    { k:['who','about you','about jeury','yourself','tell me about'], a:"I'm Jeury's AI agent — a stand-in he prototyped. He's a product designer specializing in design systems and AI-assisted workflows, currently leading design-system work across six teams at New York Life after Meta and Google. Ask me about his work or process!" },
+    { k:['who is jeury','who is he','about jeury','about him','tell me about'], a:"Jeury Santos — Dominican designer, former flight attendant, entrepreneur at heart. Humble beginnings taught him everything starts with a dream, a roadmap, and a launch date. Today he leads design-system work across six teams at New York Life and built its Agent Design System; before that, Meta, Google, and Royal Caribbean. Deep in the details, dreaming about the vision. Party persona, serious dedication. His goal: leave you inspired. Talk to him: jeurysantos1@gmail.com." },
     { k:['hi','hey','hello','yo ','sup','howdy'], a:"Hey! 👋 Ask me about Jeury's current role at New York Life, his work at Meta and Google, his toolkit, or how to reach him." },
     { k:['thank','thx','ty '], a:"Anytime! Anything else you want to know about Jeury?" },
     { k:['nice','cool','awesome','love','great','impressive','wow'], a:"Right? He'll be glad you think so. Want to see the work, or get in touch?" }
@@ -147,7 +164,7 @@
 
   var JeuryAgent = {
     _cfg: null, _panel: null, _thread: null, _input: null, _trigger: null,
-    _typeTimer: null, _greeted: false,
+    _typeTimer: null, _greeted: false, _turns: 0,
 
     init: function (userCfg) {
       var cfg = Object.assign({}, DEFAULTS, userCfg || {});
@@ -244,7 +261,17 @@
       this._panel.classList.add('ja-compact', 'ja-started');
       this._addBubble('user', text.replace(/</g, '&lt;'));
       var self = this;
-      setTimeout(function () { self._typeBot(reply(text)); }, 240);
+      this._turns++;
+      var turns = this._turns;
+      setTimeout(function () {
+        var a = reply(text);
+        if (turns >= 3 && a.indexOf('jeurysantos1@gmail.com') === -1) {
+          a += turns >= 5
+            ? ' You\'ve gotten to know Jeury through me — imagine the real conversation. jeurysantos1@gmail.com.'
+            : ' And if you\'d like to talk to Jeury directly, he\'s at jeurysantos1@gmail.com.';
+        }
+        self._typeBot(a);
+      }, 240);
     },
 
     _typeBot: function (text) {
@@ -275,9 +302,9 @@
       this._panel.classList.add('ja-open');
       if (this._trigger) this._trigger.classList.add('ja-active');
       if (!this._greeted) { this._greeted = true; var self = this; setTimeout(function () { self._typeBot(self._cfg.greeting); }, 260); }
-      var inp = this._input; setTimeout(function () { inp.focus(); }, 320);
+      if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) { var inp = this._input; setTimeout(function () { inp.focus(); }, 320); }
     },
-    close: function () { this._panel.classList.remove('ja-open'); if (this._trigger) this._trigger.classList.remove('ja-active'); },
+    close: function () { this._panel.classList.remove('ja-open'); if (this._trigger) this._trigger.classList.remove('ja-active'); var p = this._panel, t = this._thread; setTimeout(function () { if (!p.classList.contains('ja-open')) { p.classList.remove('ja-compact', 'ja-started'); if (t) t.scrollTop = 0; } }, 460); },
     toggle: function () { this._panel.classList.contains('ja-open') ? this.close() : this.open(); },
     say: function (t) { this._typeBot(t); }
   };
