@@ -64,6 +64,7 @@
   var DEFAULTS = {
     name: 'Spark',
     mascot: 'agent/spark.svg',
+    aiEndpoint: '', /* set to the Spark worker URL to enable AI conversation */
     tooltip: "Hola, I'm Spark — Jeury's agent ✦",
     greeting: "Hola, ¿cómo estás? I'm Spark ✦ Jeury built me and trained me on his work — his design systems, his journey, and the person behind it. Ask me anything, or tap a topic below. Gracias for stopping by.",
     chips: [
@@ -164,7 +165,7 @@
 
   var JeuryAgent = {
     _cfg: null, _panel: null, _thread: null, _input: null, _trigger: null,
-    _typeTimer: null, _greeted: false, _turns: 0,
+    _typeTimer: null, _greeted: false, _turns: 0, _history: [],
 
     init: function (userCfg) {
       var cfg = Object.assign({}, DEFAULTS, userCfg || {});
@@ -263,15 +264,27 @@
       var self = this;
       this._turns++;
       var turns = this._turns;
-      setTimeout(function () {
-        var a = reply(text);
+      var kb = reply(text);
+      var strong = /salary|compensation|email|contact|why hire|available|start/.test(text.toLowerCase());
+      var finish = function (a) {
         if (turns >= 3 && a.indexOf('jeurysantos1@gmail.com') === -1) {
           a += turns >= 5
             ? ' You\'ve gotten to know Jeury through me — imagine the real conversation. jeurysantos1@gmail.com.'
             : ' And if you\'d like to talk to Jeury directly, he\'s at jeurysantos1@gmail.com.';
         }
+        self._history.push({ role: 'user', content: text }, { role: 'assistant', content: a });
         self._typeBot(a);
-      }, 240);
+      };
+      if (this._cfg.aiEndpoint && !strong && window.fetch) {
+        fetch(this._cfg.aiEndpoint, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: this._history.concat([{ role: 'user', content: text }]) })
+        }).then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { finish(d && d.reply ? d.reply : kb); })
+          .catch(function () { finish(kb); });
+      } else {
+        setTimeout(function () { finish(kb); }, 240);
+      }
     },
 
     _typeBot: function (text) {

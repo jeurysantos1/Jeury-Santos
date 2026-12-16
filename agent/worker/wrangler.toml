@@ -1,0 +1,11 @@
+name = "spark-agent"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Any OpenAI-compatible endpoint works. Examples:
+# OpenAI:    https://api.openai.com/v1/chat/completions        model: gpt-4o-mini
+# Anthropic via OpenAI-compat gateway, Groq, Together, etc.
+MODEL_API_URL = "https://api.openai.com/v1/chat/completions"
+MODEL_NAME = "gpt-4o-mini"
+ALLOWED_ORIGIN = "https://www.jeurysantos1.com"
