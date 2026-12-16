@@ -10,60 +10,26 @@
   'use strict';
 
 
-  /* Spark mascot — inline so CSS can animate his parts (blink, bob, wave).
-     Static size variants for other locations: agent/spark-small.svg (<=24px),
-     agent/spark.svg (avatar), agent/spark-large.svg (hero, arms + sparkles). */
-  function sparkSVG(cls) {
-    return '<svg class="ja-spark ' + cls + '" viewBox="0 0 100 100" aria-hidden="true">' +
-      '<defs><radialGradient id="jaBody-' + cls + '" cx="35%" cy="28%" r="85%">' +
-      '<stop offset="0" stop-color="#ffe3a1"/><stop offset=".35" stop-color="#ffc94d"/>' +
-      '<stop offset=".72" stop-color="#ffb02e"/><stop offset="1" stop-color="#f26d2d"/></radialGradient>' +
-      '<filter id="jaFluff-' + cls + '" x="-20%" y="-20%" width="140%" height="140%">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="7" result="n"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></defs>' +
-      '<circle cx="50" cy="50" r="50" fill="#0d1015"/>' +
-      '<g class="ja-spark-body">' +
-      '<g filter="url(#jaFluff-' + cls + ')"><path d="M50 5 C54.5 30 59 40.5 95 50 C59 59.5 54.5 70 50 95 C45.5 70 41 59.5 5 50 C41 40.5 45.5 30 50 5 Z" fill="url(#jaBody-' + cls + ')" stroke="#d95d1e" stroke-width="1.4"/></g>' +
-      '<ellipse cx="38" cy="30" rx="13" ry="7" fill="#fff" opacity=".35" transform="rotate(-24 38 30)"/>' +
-      '<g class="ja-spark-eyes"><circle cx="42" cy="47" r="3.6" fill="#2a1602"/><circle cx="58" cy="47" r="3.6" fill="#2a1602"/>' +
-      '<circle cx="43.3" cy="45.7" r="1.2" fill="#fff"/><circle cx="59.3" cy="45.7" r="1.2" fill="#fff"/></g>' +
-      '<path d="M43.5 56.5 Q50 62 56.5 56.5" stroke="#2a1602" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
-      '<ellipse cx="34" cy="54.5" rx="4.4" ry="2.8" fill="#ff8a5c" opacity=".7"/>' +
-      '<ellipse cx="66" cy="54.5" rx="4.4" ry="2.8" fill="#ff8a5c" opacity=".7"/>' +
-      '</g></svg>';
+  /* Spark mascot — transparent cutout expressions (agent/spark/*.webp),
+     swapped by state and animated in CSS. States: opening, idle, thinking,
+     talking, error, success, sleepy. */
+  var SPARK_STATES = ['opening', 'idle', 'thinking', 'talking', 'error', 'success', 'sleepy'];
+  var SPARK_IMG = { opening:'opening', idle:'idle', thinking:'thinking', talking:'idle',
+                    error:'error', success:'success', sleepy:'sleepy' };
+  var SPARK_BASE = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return s ? s.replace(/agent\.js.*$/, 'spark/') : 'agent/spark/';
+  })();
+  function sparkSrc(state) { var m = global.SPARK_IMAGES; return (m && m[SPARK_IMG[state]]) || (SPARK_BASE + SPARK_IMG[state] + '.webp'); }
+  function sparkImg(cls) {
+    return '<img class="ja-spark-img ' + cls + '" src="' + sparkSrc('idle') + '" alt="" aria-hidden="true" draggable="false"/>';
   }
-
-
-  /* Spark hero — large welcoming version for the default header state */
-  function sparkHeroSVG() {
-    return '<svg class="ja-spark ja-spark-hero" viewBox="0 0 120 120" aria-hidden="true">' +
-      '<defs><radialGradient id="jaBody-hero" cx="35%" cy="26%" r="88%">' +
-      '<stop offset="0" stop-color="#ffe9b8"/><stop offset=".32" stop-color="#ffc94d"/>' +
-      '<stop offset=".7" stop-color="#ffb02e"/><stop offset="1" stop-color="#ee6526"/></radialGradient>' +
-      '<filter id="jaFluff-hero" x="-20%" y="-20%" width="140%" height="140%">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="7" result="n"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.6"/></filter></defs>' +
-      '<g class="ja-sparkles"><path d="M18 22 l1.8 5.2 5.2 1.8 -5.2 1.8 L18 36 l-1.8 -5.2 L11 29 l5.2 -1.8 Z" fill="#ffd97a"/>' +
-      '<path d="M102 14 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z" fill="#ffb02e"/>' +
-      '<path d="M104 88 l1.2 3.4 3.4 1.2 -3.4 1.2 -1.2 3.4 -1.2 -3.4 -3.4 -1.2 3.4 -1.2 Z" fill="#ffd97a"/></g>' +
-      '<g class="ja-spark-body">' +
-      '<path d="M30 74 Q16 80 13 92" stroke="#e8762a" stroke-width="6" stroke-linecap="round" fill="none"/>' +
-      '<circle cx="13" cy="93" r="5" fill="#ffb02e"/>' +
-      '<g class="ja-spark-arm"><path d="M90 66 Q104 56 105 42" stroke="#e8762a" stroke-width="6" stroke-linecap="round" fill="none"/>' +
-      '<circle cx="105" cy="40" r="5" fill="#ffb02e"/></g>' +
-      '<g filter="url(#jaFluff-hero)"><path d="M60 8 C65 37 70.5 49.5 112 60 C70.5 70.5 65 83 60 112 C55 83 49.5 70.5 8 60 C49.5 49.5 55 37 60 8 Z" fill="url(#jaBody-hero)" stroke="#d95d1e" stroke-width="1.6"/></g>' +
-      '<ellipse cx="45" cy="36" rx="15" ry="8" fill="#fff" opacity=".4" transform="rotate(-24 45 36)"/>' +
-      '<g class="ja-spark-eyes"><circle cx="51" cy="56" r="4.2" fill="#2a1602"/><circle cx="69" cy="56" r="4.2" fill="#2a1602"/>' +
-      '<circle cx="52.5" cy="54.5" r="1.4" fill="#fff"/><circle cx="70.5" cy="54.5" r="1.4" fill="#fff"/></g>' +
-      '<path class="ja-spark-smile" d="M51 66 Q60 74.5 69 66" stroke="#2a1602" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
-      '<ellipse cx="41" cy="65" rx="5.2" ry="3.2" fill="#ff8a5c" opacity=".75"/>' +
-      '<ellipse cx="79" cy="65" rx="5.2" ry="3.2" fill="#ff8a5c" opacity=".75"/>' +
-      '</g></svg>';
-  }
+  // preload every expression so state swaps never flicker
+  SPARK_STATES.forEach(function (s) { var i = new Image(); i.src = sparkSrc(s); });
 
   var DEFAULTS = {
     name: 'Spark',
-    mascot: 'agent/spark.svg',
+    mascot: 'agent/spark/idle.webp',
     aiEndpoint: '', /* set to the Spark worker URL to enable AI conversation */
     tooltip: "Hola, I'm Spark — Jeury's agent ✦",
     greeting: "Hola, ¿cómo estás? I'm Spark ✦ Jeury built me and trained me on his work — his design systems, his journey, and the person behind it. Ask me anything, or tap a topic below. Gracias for stopping by.",
@@ -166,6 +132,7 @@
   var JeuryAgent = {
     _cfg: null, _panel: null, _thread: null, _input: null, _trigger: null,
     _typeTimer: null, _greeted: false, _turns: 0, _history: [],
+    _state: 'idle', _stateTimer: null, _sleepTimer: null,
 
     init: function (userCfg) {
       var cfg = Object.assign({}, DEFAULTS, userCfg || {});
@@ -175,7 +142,7 @@
       else if (cfg.triggerSelector) {
         this._trigger = document.querySelector(cfg.triggerSelector);
         if (this._trigger) {
-          this._trigger.innerHTML = sparkSVG('ja-spark-trigger');
+          this._trigger.innerHTML = sparkImg('ja-spark-trigger');
           this._trigger.setAttribute('aria-label', "Chat with Spark, Jeury's AI agent");
           this._trigger.addEventListener('click', this.toggle.bind(this));
         }
@@ -188,6 +155,33 @@
       }
       return this;
     },
+
+    /* ---- Spark expression states ---- */
+    setState: function (state, holdMs) {
+      if (SPARK_STATES.indexOf(state) === -1) state = 'idle';
+      this._state = state;
+      clearTimeout(this._stateTimer);
+      var imgs = document.querySelectorAll('.ja-spark-img');
+      for (var i = 0; i < imgs.length; i++) imgs[i].src = sparkSrc(state);
+      if (this._panel) {
+        for (var j = 0; j < SPARK_STATES.length; j++)
+          this._panel.classList.toggle('ja-state-' + SPARK_STATES[j], SPARK_STATES[j] === state);
+      }
+      if (holdMs) {
+        var self = this;
+        this._stateTimer = setTimeout(function () { self.setState('idle'); }, holdMs);
+      }
+      this._armSleep();
+    },
+    _armSleep: function () {
+      clearTimeout(this._sleepTimer);
+      if (this._state === 'sleepy') return;
+      var self = this;
+      this._sleepTimer = setTimeout(function () {
+        if (self._panel && self._panel.classList.contains('ja-open')) self.setState('sleepy');
+      }, 60000);
+    },
+    _wake: function () { if (this._state === 'sleepy') this.setState('opening', 1800); else this._armSleep(); },
 
     _buildDock: function (cfg) {
       var dock = el('div', 'ja-dock');
@@ -205,7 +199,7 @@
       p.setAttribute('aria-label', cfg.name);
       p.innerHTML =
         '<div class="ja-head">' +
-          '<span class="ja-ava">' + sparkHeroSVG() + '</span>' +
+          '<span class="ja-ava">' + sparkImg('ja-spark-hero') + '</span>' +
           '<span class="ja-htext"><span class="ja-title">' + cfg.name + '</span><span class="ja-status">online · Jeury\'s agent</span></span>' +
           '<button class="ja-close" aria-label="Close">×</button>' +
         '</div>' +
@@ -226,6 +220,12 @@
       this._thread.addEventListener('wheel', function () { panel.classList.add('ja-compact'); }, { passive: true });
       this._thread.addEventListener('touchmove', function () { panel.classList.add('ja-compact'); }, { passive: true });
       this._input = p.querySelector('.ja-input');
+      var agent = this;
+      this._input.addEventListener('input', function () {
+        agent._wake();
+        if (agent._state === 'idle' && agent._input.value.trim()) agent.setState('thinking');
+        else if (agent._state === 'thinking' && !agent._input.value.trim()) agent.setState('idle');
+      });
 
       p.querySelector('.ja-close').addEventListener('click', this.close.bind(this));
       var self = this;
@@ -241,6 +241,7 @@
         if (c.href) {
           var a = el('a', 'ja-chip', c.label);
           a.href = c.href; a.target = '_blank'; a.rel = 'noopener';
+          a.addEventListener('click', function () { self.setState('success', 3000); });
           chips.appendChild(a);
         } else {
           var b = el('button', 'ja-chip', c.q);
@@ -259,6 +260,8 @@
     },
 
     _send: function (text) {
+      this._wake();
+      this.setState('thinking');
       this._panel.classList.add('ja-compact', 'ja-started');
       this._addBubble('user', text.replace(/</g, '&lt;'));
       var self = this;
@@ -281,7 +284,7 @@
           body: JSON.stringify({ messages: this._history.concat([{ role: 'user', content: text }]) })
         }).then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) { finish(d && d.reply ? d.reply : kb); })
-          .catch(function () { finish(kb); });
+          .catch(function () { self.setState('error', 1400); setTimeout(function () { finish(kb); }, 1450); });
       } else {
         setTimeout(function () { finish(kb); }, 240);
       }
@@ -289,18 +292,20 @@
 
     _typeBot: function (text) {
       clearInterval(this._typeTimer);
+      this.setState('talking');
+      var doneState = this._turns >= 5 ? 'success' : 'idle';
       var b = this._addBubble('bot', '<span class="ja-cursor"></span>');
       var hasHTML = /</.test(text);
       var self = this, i = 0;
       if (hasHTML) { // don't char-type HTML answers; brief delay then show
-        setTimeout(function () { b.innerHTML = text; self._thread.scrollTop = self._thread.scrollHeight; }, 260);
+        setTimeout(function () { b.innerHTML = text; self._thread.scrollTop = self._thread.scrollHeight; self.setState(doneState, doneState === 'success' ? 3000 : 0); }, 260);
         return;
       }
       this._typeTimer = setInterval(function () {
         i++;
         b.innerHTML = text.slice(0, i) + '<span class="ja-cursor"></span>';
         self._thread.scrollTop = self._thread.scrollHeight;
-        if (i >= text.length) { clearInterval(self._typeTimer); b.innerHTML = text; }
+        if (i >= text.length) { clearInterval(self._typeTimer); b.innerHTML = text; self.setState(doneState, doneState === 'success' ? 3000 : 0); }
       }, this._cfg.typingSpeedMs);
     },
 
@@ -313,6 +318,7 @@
 
     open: function () {
       this._panel.classList.add('ja-open');
+      this.setState('opening', 2600);
       if (this._trigger) this._trigger.classList.add('ja-active');
       if (!this._greeted) { this._greeted = true; var self = this; setTimeout(function () { self._typeBot(self._cfg.greeting); }, 260); }
       if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) { var inp = this._input; setTimeout(function () { inp.focus(); }, 320); }
