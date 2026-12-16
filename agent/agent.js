@@ -9,6 +9,30 @@
 (function (global) {
   'use strict';
 
+
+  /* Spark mascot — inline so CSS can animate his parts (blink, bob, wave).
+     Static size variants for other locations: agent/spark-small.svg (<=24px),
+     agent/spark.svg (avatar), agent/spark-large.svg (hero, arms + sparkles). */
+  function sparkSVG(cls) {
+    return '<svg class="ja-spark ' + cls + '" viewBox="0 0 100 100" aria-hidden="true">' +
+      '<defs><radialGradient id="jaBody-' + cls + '" cx="35%" cy="28%" r="85%">' +
+      '<stop offset="0" stop-color="#ffe3a1"/><stop offset=".35" stop-color="#ffc94d"/>' +
+      '<stop offset=".72" stop-color="#ffb02e"/><stop offset="1" stop-color="#f26d2d"/></radialGradient>' +
+      '<filter id="jaFluff-' + cls + '" x="-20%" y="-20%" width="140%" height="140%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="7" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></defs>' +
+      '<circle cx="50" cy="50" r="50" fill="#0d1015"/>' +
+      '<g class="ja-spark-body">' +
+      '<g filter="url(#jaFluff-' + cls + ')"><path d="M50 5 C54.5 30 59 40.5 95 50 C59 59.5 54.5 70 50 95 C45.5 70 41 59.5 5 50 C41 40.5 45.5 30 50 5 Z" fill="url(#jaBody-' + cls + ')" stroke="#d95d1e" stroke-width="1.4"/></g>' +
+      '<ellipse cx="38" cy="30" rx="13" ry="7" fill="#fff" opacity=".35" transform="rotate(-24 38 30)"/>' +
+      '<g class="ja-spark-eyes"><circle cx="42" cy="47" r="3.6" fill="#2a1602"/><circle cx="58" cy="47" r="3.6" fill="#2a1602"/>' +
+      '<circle cx="43.3" cy="45.7" r="1.2" fill="#fff"/><circle cx="59.3" cy="45.7" r="1.2" fill="#fff"/></g>' +
+      '<path d="M43.5 56.5 Q50 62 56.5 56.5" stroke="#2a1602" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="34" cy="54.5" rx="4.4" ry="2.8" fill="#ff8a5c" opacity=".7"/>' +
+      '<ellipse cx="66" cy="54.5" rx="4.4" ry="2.8" fill="#ff8a5c" opacity=".7"/>' +
+      '</g></svg>';
+  }
+
   var DEFAULTS = {
     name: 'Spark',
     mascot: 'agent/spark.svg',
@@ -105,7 +129,8 @@
       else if (cfg.triggerSelector) {
         this._trigger = document.querySelector(cfg.triggerSelector);
         if (this._trigger) {
-          this._trigger.innerHTML = '<img class="ja-trigger-img" src="' + cfg.mascot + '" alt=""/>';
+          this._trigger.innerHTML = sparkSVG('ja-spark-trigger');
+          this._trigger.setAttribute('aria-label', "Chat with Spark, Jeury's AI agent");
           this._trigger.addEventListener('click', this.toggle.bind(this));
         }
       }
@@ -134,7 +159,7 @@
       p.setAttribute('aria-label', cfg.name);
       p.innerHTML =
         '<div class="ja-head">' +
-          '<span class="ja-ava"><img src="' + cfg.mascot + '" alt="Spark, Jeury\'s agent mascot"/></span>' +
+          '<span class="ja-ava">' + sparkSVG('ja-spark-head') + '</span>' +
           '<span class="ja-htext"><span class="ja-title">' + cfg.name + '</span><span class="ja-status">online · AI</span></span>' +
           '<button class="ja-close" aria-label="Close">×</button>' +
         '</div>' +
