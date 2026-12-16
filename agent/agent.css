@@ -90,3 +90,32 @@
 @keyframes ja-pop{0%{transform:scale(.4) rotate(-14deg);}60%{transform:scale(1.18) rotate(5deg);}100%{transform:scale(1) rotate(0);}}
 .ja-typing .ja-spark-body{animation-duration:.7s;}
 @media(prefers-reduced-motion:reduce){.ja-spark-body,.ja-spark-eyes,.ja-ava{animation:none;}}
+
+/* ---------- Spark hero header: Default (big, centered) -> Scroll (compact, left) ---------- */
+.ja-head{position:relative;height:172px;padding:0;border-bottom:1px solid rgba(255,255,255,.08);
+  transition:height .5s cubic-bezier(.4,0,.2,1);}
+.ja-ava{position:absolute;left:50%;top:16px;width:104px;height:104px;margin-left:-52px;border-radius:0;
+  overflow:visible;box-shadow:none;animation:none;
+  transition:all .5s cubic-bezier(.4,0,.2,1);}
+.ja-htext{position:absolute;left:0;right:0;top:126px;align-items:center;text-align:center;
+  transition:all .5s cubic-bezier(.4,0,.2,1);}
+.ja-title{font-size:17px;transition:font-size .5s cubic-bezier(.4,0,.2,1);}
+.ja-status{justify-content:center;}
+.ja-close{position:absolute;right:12px;top:10px;z-index:2;}
+.ja-panel.ja-compact .ja-head{height:62px;}
+.ja-panel.ja-compact .ja-ava{left:16px;top:13px;width:36px;height:36px;margin-left:0;}
+.ja-panel.ja-compact .ja-htext{left:62px;right:auto;top:14px;align-items:flex-start;text-align:left;}
+.ja-panel.ja-compact .ja-title{font-size:14px;}
+.ja-panel.ja-compact .ja-status{justify-content:flex-start;}
+/* Welcoming motion */
+.ja-spark-hero .ja-spark-body{animation:ja-bob 2.6s ease-in-out infinite;}
+.ja-spark-arm{transform-origin:90px 66px;animation:ja-wave 1.6s ease-in-out infinite;}
+@keyframes ja-wave{0%,100%{transform:rotate(0);}25%{transform:rotate(-16deg);}55%{transform:rotate(10deg);}80%{transform:rotate(-8deg);}}
+.ja-sparkles path{transform-origin:center;animation:ja-twinkle 1.8s ease-in-out infinite;}
+.ja-sparkles path:nth-child(2){animation-delay:.5s;}
+.ja-sparkles path:nth-child(3){animation-delay:1s;}
+@keyframes ja-twinkle{0%,100%{opacity:.35;}50%{opacity:1;}}
+.ja-panel.ja-open .ja-ava{animation:ja-welcome .7s cubic-bezier(.34,1.7,.64,1);}
+@keyframes ja-welcome{0%{transform:scale(.5) translateY(14px);}55%{transform:scale(1.08) translateY(-4px);}100%{transform:scale(1) translateY(0);}}
+.ja-panel.ja-compact .ja-spark-arm,.ja-panel.ja-compact .ja-sparkles{display:none;}
+@media(prefers-reduced-motion:reduce){.ja-head,.ja-ava,.ja-htext{transition:none;}.ja-spark-arm,.ja-sparkles path{animation:none;}}

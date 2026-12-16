@@ -33,6 +33,34 @@
       '</g></svg>';
   }
 
+
+  /* Spark hero — large welcoming version for the default header state */
+  function sparkHeroSVG() {
+    return '<svg class="ja-spark ja-spark-hero" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<defs><radialGradient id="jaBody-hero" cx="35%" cy="26%" r="88%">' +
+      '<stop offset="0" stop-color="#ffe9b8"/><stop offset=".32" stop-color="#ffc94d"/>' +
+      '<stop offset=".7" stop-color="#ffb02e"/><stop offset="1" stop-color="#ee6526"/></radialGradient>' +
+      '<filter id="jaFluff-hero" x="-20%" y="-20%" width="140%" height="140%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="2" seed="7" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="3.6"/></filter></defs>' +
+      '<g class="ja-sparkles"><path d="M18 22 l1.8 5.2 5.2 1.8 -5.2 1.8 L18 36 l-1.8 -5.2 L11 29 l5.2 -1.8 Z" fill="#ffd97a"/>' +
+      '<path d="M102 14 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z" fill="#ffb02e"/>' +
+      '<path d="M104 88 l1.2 3.4 3.4 1.2 -3.4 1.2 -1.2 3.4 -1.2 -3.4 -3.4 -1.2 3.4 -1.2 Z" fill="#ffd97a"/></g>' +
+      '<g class="ja-spark-body">' +
+      '<path d="M30 74 Q16 80 13 92" stroke="#e8762a" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="13" cy="93" r="5" fill="#ffb02e"/>' +
+      '<g class="ja-spark-arm"><path d="M90 66 Q104 56 105 42" stroke="#e8762a" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="105" cy="40" r="5" fill="#ffb02e"/></g>' +
+      '<g filter="url(#jaFluff-hero)"><path d="M60 8 C65 37 70.5 49.5 112 60 C70.5 70.5 65 83 60 112 C55 83 49.5 70.5 8 60 C49.5 49.5 55 37 60 8 Z" fill="url(#jaBody-hero)" stroke="#d95d1e" stroke-width="1.6"/></g>' +
+      '<ellipse cx="45" cy="36" rx="15" ry="8" fill="#fff" opacity=".4" transform="rotate(-24 45 36)"/>' +
+      '<g class="ja-spark-eyes"><circle cx="51" cy="56" r="4.2" fill="#2a1602"/><circle cx="69" cy="56" r="4.2" fill="#2a1602"/>' +
+      '<circle cx="52.5" cy="54.5" r="1.4" fill="#fff"/><circle cx="70.5" cy="54.5" r="1.4" fill="#fff"/></g>' +
+      '<path class="ja-spark-smile" d="M51 66 Q60 74.5 69 66" stroke="#2a1602" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="41" cy="65" rx="5.2" ry="3.2" fill="#ff8a5c" opacity=".75"/>' +
+      '<ellipse cx="79" cy="65" rx="5.2" ry="3.2" fill="#ff8a5c" opacity=".75"/>' +
+      '</g></svg>';
+  }
+
   var DEFAULTS = {
     name: 'Spark',
     mascot: 'agent/spark.svg',
@@ -159,8 +187,8 @@
       p.setAttribute('aria-label', cfg.name);
       p.innerHTML =
         '<div class="ja-head">' +
-          '<span class="ja-ava">' + sparkSVG('ja-spark-head') + '</span>' +
-          '<span class="ja-htext"><span class="ja-title">' + cfg.name + '</span><span class="ja-status">online · AI</span></span>' +
+          '<span class="ja-ava">' + sparkHeroSVG() + '</span>' +
+          '<span class="ja-htext"><span class="ja-title">' + cfg.name + '</span><span class="ja-status">online · Jeury\'s agent</span></span>' +
           '<button class="ja-close" aria-label="Close">×</button>' +
         '</div>' +
         '<div class="ja-thread"></div>' +
@@ -172,6 +200,10 @@
       document.body.appendChild(p);
       this._panel = p;
       this._thread = p.querySelector('.ja-thread');
+      var panel = p;
+      this._thread.addEventListener('scroll', function () {
+        panel.classList.toggle('ja-compact', this.scrollTop > 24);
+      });
       this._input = p.querySelector('.ja-input');
 
       p.querySelector('.ja-close').addEventListener('click', this.close.bind(this));
