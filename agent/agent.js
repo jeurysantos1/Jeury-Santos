@@ -12,10 +12,11 @@
   var DEFAULTS = {
     name: 'jeury.agent',
     tooltip: "Hi! I'm Jeury — well, his AI agent ✦",
-    greeting: "Hey 👋 I'm Jeury's AI agent — a stand-in he prototyped. Ask me about his work, his process, his toolkit, or how to reach him. What do you need?",
+    greeting: "Hey 👋 I'm Jeury's AI agent — a stand-in he prototyped. He's currently leading design-system work at New York Life. Ask me about his current role, his work at Meta and Google — or why he'd be a strong hire for your team.",
     chips: [
+      { q: 'What is his current role?' },
+      { q: 'Design systems & AI?' },
       { q: 'What does Jeury ship?' },
-      { q: 'His design process?' },
       { q: 'Skills & tools' },
       { label: '✉ Email Jeury', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=jeurysantos1@gmail.com' }
     ],
@@ -28,32 +29,56 @@
 
   /* ---- knowledge base: first matching keyword wins (order = priority) ---- */
   var KB = [
-    { k:['connect deal','reporting','dashboard'], a:"Connect Deals — Jeury redesigned Google's internal deal-reporting tab from a dense data table into an insight-driven dashboard. It saved the sales org an estimated 12,000 hours a year. 🔒 The full case study is password-gated — ask him for the code." },
+    { k:['open to work','available','availability','looking for','new role','new opportunity','freelanc'], a:"He's open to conversations about senior product design roles — especially design systems and AI-assisted workflows. Easiest way to reach him: jeurysantos1@gmail.com." },
+    { k:['why hire','why should','strongest','differentiat','stand out','unique','best fit','good fit'], a:"The rare combination: he leads design-system work across six Field Experience teams at New York Life — including agent-ready Markdown guidelines — after Meta and Google, and he prototypes in motion and code (After Effects/Lottie, ProtoPie, Claude Code), not just static Figma. Systems thinking, AI workflows, and shipped craft in one person." },
+    { k:['when can he start','start date','notice period','how soon can'], a:"He'd need about two weeks' notice. Email jeurysantos1@gmail.com to talk timing." },
+    { k:['leadership','lead a team','lead teams','team lead','manage','mentor','what does he lead'], a:"He leads design-system work across six Field Experience teams at New York Life — consistency, future direction, components in code, and agent-ready guidelines — partnering with designers and developers across the org. Before that he led advertiser reachability at Meta and end-to-end reporting design at Google." },
+    { k:['new york life','ny life','nyl','current role','currently','now doing','at present','where does he work','working now'], a:"Currently: Senior Associate Product Designer at New York Life (since Oct 2026), leading design-system work across six Field Experience teams building internal tools. He partners with designers and developers to bring components to life in code, supports teams with WalkMe, and authors Markdown (.md) component guidelines that AI agents consume to generate on-system designs. If your team is building a design system — or making one AI-ready — he\u2019s exactly who to talk to: jeurysantos1@gmail.com." },
+    { k:['why hire','why jeury','why him','fit','good candidate','stand out','different','strength'], a:"Three reasons teams bring Jeury in: (1) design systems that scale — he leads one across six teams at New York Life today; (2) AI-native workflow — agent-ready guidelines, coded prototypes engineering builds from; (3) proof at scale — Meta Ads Manager, Google, Royal Caribbean. If you're building a team or a system, he's worth a conversation: jeurysantos1@gmail.com." },
+    { k:['walkme','digital adoption','in-app guidance'], a:"At New York Life he supports teams across the organization with WalkMe in-app guidance, alongside the design-system work — helping internal tools get adopted, not just designed." },
+    { k:['markdown','.md','agent-ready','ai design system','design agent'], a:"He's building an AI design system: Markdown (.md) component files and guidelines that agents and models consume, plus an agent powered by those files so designers can prompt for on-system designs, prototypes, and concepts faster." },
+    { k:['meta','bizcomm','ads manager','advertiser','reachability','facebook'], a:"At Meta (BizComms, Feb–Oct 2026) he led the reachability experience for advertisers in Ads Manager — making sure billing, policy, and delivery alerts reach people who can act. His real-time critical alert tested positive on revenue and was approved to ramp, and he built coded prototypes with Claude Code that engineering used as the reference spec. Want the full story? Email him — jeurysantos1@gmail.com." },
+    { k:['design system','design-system','component','tokens','storybook'], a:"Design systems are his specialty. Right now he leads the system across six Field Experience teams at New York Life — consistency, future direction, components in code, and agent-ready Markdown guidelines. Before that he built e-commerce components and prototypes at Royal Caribbean. Hiring for design systems? Start the conversation: jeurysantos1@gmail.com." },
+    { k:['motion','after effects','lottie','animation','micro-interaction','microinteraction'], a:"Motion is a core strength: micro-interactions and micro-animations in Adobe After Effects, delivered as Lottie/Bodymovin, MP4, and GIF optimized for file size and performance — plus Figma Motion and ProtoPie for interactive prototypes." },
+    { k:['weavy','weave','figma motion','ai image','ai video','prompting'], a:"He works AI into the concept process — image and video prompting in Weavy for new landing concepts at Royal Caribbean, Figma Motion, ChatGPT, and Claude Code for coded prototypes." },
+    { k:['connect deal','reporting','dashboard'], a:"Connect Deals (Google, Feb 2025–Feb 2026) — he led end-to-end design of reporting and analytics for an enterprise platform tracking advertising performance across Google products, grounded in global research with sellers and account teams. 🔒 The full case study is password-gated — ask him for the code." },
     { k:['pixel','tablet'], a:"On the Google Pixel Tablet team he flattened a 300+ page settings hierarchy into a discoverable, two-pane experience — 25% less time on task and 20% higher task success — plus a notification-severity system." },
-    { k:['royal','caribbean','cruise','design system','design-system'], a:"For Royal Caribbean he evolved a legacy design system into a modern, scalable, multi-brand system — owning core components end to end in Figma → Storybook, with governance and accessibility baked into the workflow." },
-    { k:['google'], a:"Two things at Google: Connect Deals (reporting dashboards, ~12k hrs/yr saved) and the Pixel Tablet (settings UX). Want either in detail?" },
-    { k:['ship','build','project','portfolio','case stud','work','experience','done'], a:"Recent work: Google Connect Deals (insight dashboards), Google Pixel Tablet (settings UX), and Royal Caribbean's e-commerce design system. They're all on this site — a couple are password-gated 🔒." },
-    { k:['process','how do','how does','approach','method','workflow'], a:"His process: research accelerated by AI → many approaches pressure-tested against UX patterns → pixel-perfect craft → native-grade prototypes. Evidence first, prototypes early." },
-    { k:['ai','agent','automat'], a:"Jeury leans on AI agents across the whole process — running discovery, generating multiple directions, even building prototypes. (Hi — that's literally me. 👋)" },
-    { k:['prototyp','protopie','principle'], a:"Prototyping is his thing — ProtoPie, Figma, and code, from discovery through usability testing. You're inside one of his prototypes right now, actually." },
-    { k:['skill','tool','figma','software','stack','tech'], a:"Toolkit: Figma, FigJam, Framer, Sketch, Adobe CS, ProtoPie, HTML/CSS, JavaScript, Python, and Claude Code. Methods: research, IA, journey mapping, design strategy, and prototyping." },
-    { k:['contact','reach','hire','email','connect with','talk','get in touch','available','freelanc'], a:"Easiest way is email: <a href=\"https://mail.google.com/mail/?view=cm&fs=1&to=jeurysantos1@gmail.com\" target=\"_blank\" rel=\"noopener\">jeurysantos1@gmail.com</a> — or find him on LinkedIn. Tap “✉ Email Jeury” below to open a draft." },
-    { k:['resume','cv','résumé'], a:"His résumé is one click away — there's a Résumé link in the nav up top (or on the homepage)." },
+    { k:['royal','caribbean','cruise','e-commerce','ecommerce'], a:"At Royal Caribbean (Jul 2024–Feb 2025) he designed e-commerce components and built interactive prototypes in ProtoPie and Principle, After Effects micro-animations delivered as Lottie/MP4/GIF, coded prototypes, and AI image/video concepts for new landing pages." },
+    { k:['google'], a:"Two chapters at Google: Connect Deals (enterprise reporting/analytics, 2025–2026) and Pixel Tablet settings UX (2022–2024, 25% less time on task). Want either in detail?" },
+    { k:['pick'], a:"Earlier, at Pick (2020–2021), he was a product designer — the start of a run that went Google → Royal Caribbean → Google → Meta → New York Life." },
+    { k:['years','experience','how long','senior'], a:"He's been designing products since 2020 — Pick, Google (Pixel Tablet and Connect Deals), Royal Caribbean, Meta, and now Senior Associate Product Designer leading design systems at New York Life." },
+    { k:['ship','build','project','portfolio','case stud','work','done'], a:"Recent work: New York Life design system + AI agent guidelines, Meta Ads Manager reachability, Google Connect Deals analytics, Royal Caribbean e-commerce and motion, Pixel Tablet settings. Case studies are on this site — a couple are password-gated 🔒." },
+    { k:['process','approach','method','workflow'], a:"His process: research accelerated by AI → many approaches pressure-tested against UX patterns → pixel-perfect craft → native-grade prototypes. Evidence first, prototypes early." },
+    { k:['ai','agent','automat'], a:"AI is central to how he works now — agent-ready design-system guidelines at New York Life, coded prototypes with Claude Code at Meta, AI image/video concepts at Royal Caribbean. (Hi — that's literally me. 👋)" },
+    { k:['prototyp','protopie','principle','code','coded'], a:"Prototyping is his thing — ProtoPie, Principle, Figma, After Effects/Lottie, and code (HTML/CSS, JavaScript, Claude Code). At Meta his coded prototypes became engineering's reference spec. You're inside one of his prototypes right now, actually." },
+    { k:['skill','tool','figma','software','stack','tech'], a:"Toolkit: Figma, FigJam, Figma Motion, Framer, Sketch, Adobe Creative Suite + After Effects, ProtoPie, Lottie/Bodymovin, WalkMe, Weavy, HTML/CSS, JavaScript, Python, Claude Code, ChatGPT, GitHub. Methods: user research, IA, journey mapping, design strategy, data analysis, prototyping." },
+    { k:['salary','compensation','rate','pay','budget'], a:"That's a conversation for Jeury directly — email him at jeurysantos1@gmail.com and he'll talk specifics." },
+    { k:['contact','reach','hire','email','connect with','talk','get in touch','available','freelanc','opportunit','role','job','opening'], a:"Easiest way is email: <a href=\"https://mail.google.com/mail/?view=cm&fs=1&to=jeurysantos1@gmail.com\" target=\"_blank\" rel=\"noopener\">jeurysantos1@gmail.com</a> — or find him on LinkedIn. Tap “✉ Email Jeury” below to open a draft." },
+    { k:['resume','cv','résumé'], a:"His résumé is one click away — there's a Résumé link in the nav up top (or on the homepage). Latest: Senior Associate Product Designer, New York Life." },
     { k:['fun','fact','hobby','interesting'], a:"Fun fact: Jeury was a flight attendant before design — he ran usability tests on hospitality at 35,000 ft before ever opening Figma. ✈️" },
-    { k:['education','study','school','degree','college','university'], a:"He's got a B.S. in Computer Science (SNHU) and a B.S. in Business Administration, plus Google's UX Design certification." },
-    { k:['where','based','location','live','nj','jersey'], a:"He's based in Union, NJ." },
-    { k:['who','about you','about jeury','yourself','tell me about'], a:"I'm Jeury's AI agent — a stand-in he prototyped. He's a product designer who turns complex, high-stakes systems into experiences that feel obvious. Ask me about his work or process!" },
-    { k:['hi','hey','hello','yo ','sup','howdy'], a:"Hey! 👋 Ask me about Jeury's work, his process, his toolkit, or how to reach him." },
+    { k:['education','study','school','degree','college','university'], a:"B.S. in Computer Science (Southern New Hampshire University, 2025) and B.S. in Business Administration (Universidad Autónoma de Santo Domingo), plus Google UX Design and Career Foundry UX Immersion certifications." },
+    { k:['where','based','location','live','nj','jersey','remote','relocat'], a:"He's based in Union, NJ — working hybrid in the NYC/NJ area and open to remote roles." },
+    { k:['who','about you','about jeury','yourself','tell me about'], a:"I'm Jeury's AI agent — a stand-in he prototyped. He's a product designer specializing in design systems and AI-assisted workflows, currently leading design-system work across six teams at New York Life after Meta and Google. Ask me about his work or process!" },
+    { k:['hi','hey','hello','yo ','sup','howdy'], a:"Hey! 👋 Ask me about Jeury's current role at New York Life, his work at Meta and Google, his toolkit, or how to reach him." },
     { k:['thank','thx','ty '], a:"Anytime! Anything else you want to know about Jeury?" },
     { k:['nice','cool','awesome','love','great','impressive','wow'], a:"Right? He'll be glad you think so. Want to see the work, or get in touch?" }
   ];
-  var FALLBACK = "I can talk about Jeury's work (Google, Royal Caribbean), his design process, his toolkit, or how to reach him. What are you curious about?";
+  var FALLBACK = "I can talk about Jeury's design-system leadership at New York Life, his work at Meta and Google, or why he'd be a strong hire. And if you're hiring — jeurysantos1@gmail.com is the fastest way to reach him. What are you curious about?";
+
+  function matches(t, k) {
+    // Keyword must start at a word boundary (so 'ai' doesn't fire inside
+    // 'email'/'available', 'hi' inside 'this'), but may be a stem
+    // ('prototyp', 'freelanc') so inflections still match.
+    var esc = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var prefix = k.charAt(0) === '.' ? '' : '(^|[^a-z0-9])';
+    return new RegExp(prefix + esc).test(t);
+  }
 
   function reply(t) {
     t = (' ' + (t || '').toLowerCase() + ' ');
     for (var i = 0; i < KB.length; i++)
       for (var j = 0; j < KB[i].k.length; j++)
-        if (t.indexOf(KB[i].k[j]) >= 0) return KB[i].a;
+        if (matches(t, KB[i].k[j])) return KB[i].a;
     return FALLBACK;
   }
 
