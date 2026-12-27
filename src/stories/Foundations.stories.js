@@ -1,0 +1,18 @@
+
+const swatch=(name,val,css)=>`<div class="ds-swatch"><div class="fill" style="background:${css||val}"></div><div class="meta"><b>${name}</b><span>${val}</span></div></div>`;
+export default { tags:['autodocs'], title:"Foundations/Tokens", parameters:{docs:{description:{component:"Real values extracted from index.html and agent/agent.css. Use the Theme toolbar to flip dark/light — every token below re-resolves."}}}};
+export const Colors={render:()=>`<div class="ds-stack">
+<h3>Brand</h3><div class="ds-swatches">${swatch("--accent","#ffb02e")}${swatch("--accent-2","#ff7a45")}${swatch("--accent-grad","100deg #ffd05a→#ff7a45","linear-gradient(100deg,#ffd05a,#ffb02e,#ff7a45)")}${swatch("--ja-green","#46e08f")}</div>
+<h3>Surfaces & text (theme-aware)</h3><div class="ds-swatches">${swatch("--bg-base","dark #06080b / light #fff","var(--bg-base)")}${swatch("--bg-alt","dark #0b0e13 / light #f3f6f9","var(--bg-alt)")}${swatch("--bg-elevated","dark #0d1117 / light #fff","var(--bg-elevated)")}${swatch("--text","dark #f3f6f8 / light #0f1419","var(--text)")}${swatch("--text-soft","dark #aab4bd / light #414b54","var(--text-soft)")}${swatch("--text-muted","#6b7682","var(--text-muted)")}${swatch("--accent-ui","dark #ffb02e / light #a9610a","var(--accent-ui)")}</div>
+<h3>Case-study accents (--cs)</h3><div class="ds-swatches">${swatch("--cs-ama","#0a9bd6")}${swatch("--cs-mobile","#7d5cff")}${swatch("--cs-alert","#2d88ff")}${swatch("--cs-google","#4285f4")}${swatch("--cs-pixel","#34a853")}${swatch("--cs-royal","#1f86e0")}</div></div>`};
+export const Typography={render:()=>`<div class="ds-stack">
+<div><p class="ds-sec-eyebrow">Display · Bricolage Grotesque 800 · -.035em</p><h1 style="font-size:clamp(2.4rem,5.6vw,4.7rem);font-weight:800;letter-spacing:-.035em;line-height:1.08">I design clarity into <span class="ds-grad">complex products.</span></h1></div>
+<div><p class="ds-sec-eyebrow">H2 · Bricolage 700</p><h2 class="ds-h2">I work where intent meets infrastructure.</h2></div>
+<div><p class="ds-sec-eyebrow">Lede · Inter 400</p><p class="ds-lede">I'm a product designer who turns complex, high-stakes systems into experiences that feel obvious.</p></div>
+<div><p class="ds-sec-eyebrow">Hand · Caveat 700 (brand mark)</p><span class="ds-brand-name" style="font-size:44px">jeurysantos</span></div>
+<div><p class="ds-sec-eyebrow">Body / small</p><p style="color:var(--text-soft);margin:0">Inter 400/500/600 · body 1.6 line-height · nav 14px/500 · eyebrow 12.5px/600 uppercase .14em · case tag 10.5px uppercase .12em</p></div></div>`};
+export const SpacingRadiusMotion={render:()=>`<div class="ds-stack">
+<div><h3>Spacing</h3><p style="color:var(--text-soft)">4 · 8 · 12 · 16 · 24 · 28 · 38 · 56 — section padding 120px (80px mobile), wrap max 1180px / 28px gutters, nav 68px, touch targets 44px.</p>
+${[4,8,12,16,24,28,38,56].map(n=>`<div style="display:flex;align-items:center;gap:12px;margin:6px 0"><span style="width:64px;font-size:12px;color:var(--text-muted)">--space ${n}</span><span style="height:14px;width:${n*3}px;background:var(--accent);border-radius:4px"></span></div>`).join("")}</div>
+<div><h3>Radius</h3><div class="ds-row">${[["pill 999",999],["card 22",22],["panel 20",20],["md 16",16],["sm 14",14],["xs 9",9]].map(([l,r])=>`<div style="text-align:center"><div style="width:84px;height:56px;border:1px solid var(--accent);background:var(--card-bg);border-radius:${r}px"></div><span style="font-size:12px;color:var(--text-muted)">${l}</span></div>`).join("")}</div></div>
+<div><h3>Motion</h3><p style="color:var(--text-soft);margin:0">--ease-spring cubic-bezier(.34,1.56,.64,1) for hover lift · --ease-out-quint reveals (480ms) · --ease-out-expo hero rise (900ms) · reduced-motion honored everywhere.</p></div></div>`};

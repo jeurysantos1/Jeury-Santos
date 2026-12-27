@@ -1,0 +1,17 @@
+{
+  "name": "jeury-santos-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design system for jeurysantos1.com — components extracted from the live portfolio, documented in Storybook.",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/html-vite": "^11.1.0",
+    "chromatic": "^19.0.3",
+    "storybook": "^11.1.0"
+  }
+}
